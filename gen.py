@@ -75,18 +75,18 @@ LEADS=[
 (3,"UKRAINE · WAR","EXPLOSIVES PLANT HIT OVERNIGHT","Ukraine said it struck the Sverdlov explosives plant in Dzerzhinsk, Nizhny Novgorod region, overnight into Friday; other targets incl. 53rd GRAU Arsenal. Governor: two industrial facilities damaged by Ukrainian drones.","Reuters · Ukraine General Staff","REPORTED"),
 ]
 def card(x,y,w,h,n,kicker,head,body,src,status,big=False):
-    rr([x,y,x+w,y+h],PETROL if big else ((255,240,200) if n%2 else CARD),LINE,10,2)
+    rr([x,y,x+w,y+h],(238,190,64) if big else PETROL,LINE,10,2)
     d.rectangle([x+2,y+2,x+w-2,y+7],fill=TURM if n%2 else PETROL)
-    d.ellipse([x+8,y+10,x+34,y+36],fill=RED if status=="CLAIM" else (TURM if big else PETROL))
-    s=str(n); tw=d.textlength(s,font=f(13,True)); d.text((x+21-tw/2,y+15),s,font=f(13,True),fill=PETROL if big else (255,255,255))
-    text(x+40,y+10,kicker,f(10,True),TURM if big else TEAL,width=w-48,maxlines=1)
-    text(x+40,y+24,status,f(9,True),RED if status=="CLAIM" else ((255,252,240) if big else MUT))
-    yy=text(x+10,y+38,head,f(16 if big else 14,True),(255,252,240) if big else INK,lh=19 if big else 16,width=w-20,maxlines=3 if big else 1)
+    d.ellipse([x+8,y+10,x+34,y+36],fill=RED if status=="CLAIM" else (PETROL if big else TURM))
+    s=str(n); tw=d.textlength(s,font=f(13,True)); d.text((x+21-tw/2,y+15),s,font=f(13,True),fill=(255,255,255) if big else PETROL)
+    text(x+40,y+10,kicker,f(10,True),PETROL if big else TURM,width=w-48,maxlines=1)
+    text(x+40,y+24,status,f(9,True),RED if status=="CLAIM" else (INK if big else (255,252,240)))
+    yy=text(x+10,y+38,head,f(16 if big else 14,True),INK if big else (255,252,240),lh=19 if big else 16,width=w-20,maxlines=3 if big else 1)
     if big:
-        yy=text(x+10,yy+1,body,f(11),(255,252,240),lh=14,width=w-20)
-        text(x+10,y+h-16,src,f(9,True),TURM,width=w-20,maxlines=1)
+        yy=text(x+10,yy+1,body,f(11),INK,lh=14,width=w-20)
+        text(x+10,y+h-16,src,f(9,True),PETROL,width=w-20,maxlines=1)
     else:
-        text(x+10,yy+1,body+" — "+src,f(10),INK,lh=12,width=w-20,maxlines=3)
+        text(x+10,yy+1,body+" — "+src,f(10),(255,252,240),lh=12,width=w-20,maxlines=3)
 for i,c in enumerate(LEADS):
     card(308+i*236,126,228,190,*c,big=True)
 REST=[
